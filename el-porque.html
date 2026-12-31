@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>El por qué</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: #08070a;
+      color: #fff9e6;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 32px 18px 56px;
+      background:
+        radial-gradient(ellipse at 50% 0, rgba(255, 196, 0, 0.15), transparent 48%),
+        #08070a;
+    }
+
+    .page {
+      width: min(900px, 100%);
+      margin: 0 auto;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-bottom: 28px;
+      color: #ffe082;
+      text-decoration: none;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      color: #fff2ad;
+      font-size: clamp(2rem, 6vw, 3.5rem);
+      text-align: center;
+    }
+
+    .intro {
+      margin: 0 0 24px;
+      color: #d8cfb2;
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 0 auto 14px;
+    }
+
+    button,
+    select {
+      min-height: 42px;
+      border: 1px solid rgba(255, 249, 196, 0.42);
+      border-radius: 10px;
+      background: rgba(255, 196, 0, 0.12);
+      color: #fff9e6;
+      font: inherit;
+    }
+
+    button {
+      padding: 9px 15px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: rgba(255, 196, 0, 0.24);
+    }
+
+    select {
+      padding: 8px 10px;
+    }
+
+    select option {
+      color: #17130a;
+    }
+
+    .save-status {
+      min-height: 1.5em;
+      margin: 0 0 10px;
+      color: #c8bd9c;
+      font-size: 0.85rem;
+      text-align: center;
+    }
+
+    .article {
+      min-height: 65vh;
+      padding: clamp(20px, 5vw, 48px);
+      overflow: hidden;
+      border: 1px solid rgba(255, 249, 196, 0.2);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.07);
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.3);
+      color: #f4efdf;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.15rem;
+      line-height: 1.85;
+      overflow-wrap: anywhere;
+      white-space: pre-line;
+      user-select: text;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 22px 12px 36px;
+      }
+
+      .article {
+        min-height: 70vh;
+        padding: 22px 18px;
+        font-size: 1.05rem;
+      }
+
+      .article img.inline-image {
+        width: min(150px, 44%);
+        max-height: 260px;
+      }
+
+      .article img.float-left {
+        margin-right: 12px;
+      }
+
+      .article img.float-right {
+        margin-left: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <a class="back-link" href="index.html">&larr; Volver a la galaxia</a>
+    <h1>El por qué</h1>
+    <article id="article" class="article" contenteditable="false" spellcheck="false"
+      aria-label="Texto de El por qué"></article>
+  </main>
+
+  <script>
+    const fixedText = `Anio ling ling
+Ellie Rafaela Orbe Vaca, por muchísimo tiempo me has gustado y encantado, te he mandado capturas de conversaciones apenas unas semanas después de hablar contigo por primera vez, y haber dicho que me tienes demasiado enamorado, que por ti dejo todo, y sigo así, para que lo entienda le explicaré de a poquito.
+‎Una noche del 23 de noviembre subió una nota a Ig, si no mal recuerdo fue a las 3 de la tarde Masó menos, y le respondí, porque había pasado por lo bajo, semana y media stalkeandola, y ver que teníamos alguito en común me hizo tener ganas de conocerte más, porque de verdad no suelo responder historias así nomás, pero contigo sentí esa curiosidad que no me da con cualquiera.
+‎Contigo sentía que ya había hablado, que por ratos parecía que nos conocíamos de hace algún tiempo, y ese fue mi clic, porque me sentía cómodo hablando todo el tiempo contigo, sin tener que medir tanto lo que decía ni actuar raro, y según seguíamos hablando más me interesabas y más me daban ganas de quedarme despierto solo para ver qué me ibas a contestar.
+‎La primera vez que escuché tu voz, me encantó, tiene una voz muy agradable, me encanta mucho mucho, igual que su risa es muy cute, peor es muchísimo mejor escucharla y verla en persona, tiene una carita muy linda cuando sonríe y se ríe, se le ve muy muy bonita, de esas cosas que te borran cualquier cansancio del día.
+‎Las veces que me mandaba su comida y yo la mía me gustaba mucho, porque siéndole muy sincero, se sentía bonito tener eso especial contigo, saber lo que hace en todo momento y ser así de metiche me gusta porque yo mucho sapo, y uno nunca sabe que le gusta comer, que no le gustaba y que poderle hacer si llegábamos a pasar a vivir juntos, en ese entonces yo ya te quería para desayunar algún día juntos Elysita, compartiendo café o lo que sea, sin apuros.
+‎Cuando me mandó su primera foto, sin mentirle pase media hora o más viéndola, porque me imaginaba como me hablabas con esa voz tan linda que había escuchado, y me enamoré mucho más, te queda hermoso el cabello castaño claro, el rosa y el dorado, tu mucho cute, tu bonita mucho mucho, y me quedaba pensando en cómo hacías para que todo te favoreciera tanto.
+‎Cuando le mandaba fotos de la Marce y me mandaba a la kk y solo le decía bonita a ella, disq yo estorbo, sus mismito me enamoró muchisimo demasiado, me encanta como eres, así mismito, así me terminó enamoramos mucho, aunq me decía niño vietnamita por trabalar en un lado y el otro, todavía que le decía que la plata era para comprarle comida a uste miershda, siempre ha sido bonito hablar contigo, a pesar de q a cada rato me quería llevar la contraria y me decía viejito calajo, porque hasta peleando contigo había chispa.
+‎La primera vez que la vi, cuando fui a su casita a dejarle tamales, aunque sea por un ratito, yo pasé hablando con el Julián de ti por mucho tiempo, y en resumen le dije que ya me perdió JAJAJAJJA, que en persona se ve muchísimo más bonita que en fotos, que me encule mucho contigo y que me gustabas, literal no podía dejar de repetirlo.
+‎Aún me acuerdo que le debo un paseo en moto, no se preocupe, este 2027 saco licencia y, si algún día se da la oportunidad de volver a coincidir, ojalá podamos darnos ese paseíto con casco, tranquilos y disfrutando de la ruta.
+‎La segunda vez que la ví en persona y no la quería ver directamente era porque si me daba penita, y me daba pánico que me viera nervioso, o que me ponga rojo como tomate, ha sido la primera persona que, con lo que me cuesta a mí madrugar, mi cuerpo se levantó media hora antes de la alarma y se levantó para irse pronto a verte, ese día pasaba con las manos en los bolsillos porque había veces que no quería que viera que me sudaban las manos de los nervios o de la pena, discúlpeme pero se veía muy bonita, y yo solo quería que no se notara lo mucho que me temblaba el pulso.
+‎Y como ya sabe, el día de deportes de su colegio, estaba mucho más tranquilito, pero igual estaba nervioso, cuando nos sentamos a conversar atrás, ya no estaba tanto, no sé porque, creo que era porque adelante había mucha gente, y justo de fondo había sonado una canción de Milo J y yo le dije el nombre pero me acuerdo que no me hizo caso y seguía hablando JAKJAJAJ, y así me gustaste, y como era de mañana, el sol estaba saliendo por su espalda, y tenía el cabello más oscuro peor se le veía castaño igual, y cada que se agarraba el cabello y con la izquierda se hacía como churito el cabello me encantaba, muchísimo se veía preciosa, y como estaba saliendo más el sol, se le aclararon los ojos de un color avellana bonito muy muy bonito, y yo me quedé demasiado pendejito, se veía hermosísima, por eso cuando la vale me decía algo y quitaba la mirada de ti, se notaba el cambio muchísimo, porque porque si yo te veía y era hermoso tener en frente, me costaba volver a concentrarme en cualquier otra cosa.
+‎Cuando por fin se me estaba yendo la penita, podía hacer más contacto contigo, ser más cariñoso y así, y como vio, en medio bus con 40 personas, no me importa, y si nos dicen algo es porq están celosos gente amargada q no los quiere ni el perro.
+‎Me enamoró tanto tanto porque sentía que te conocía de otro lado, se me hacía muy fácil estar cómodo contigo y poder estar en esa confianza contigo, tu no eras en ese entonces mi tipo, pero te convertiste en mi tipo, en ti no me fije si teníamos el mismo estilo o el mismo gusto musical, me fije tanto en ti porque te sentía muy cálida, me atrajiste con una foto en ig y 5 mensajes, fue suficiente para seguir contigo, me enamore de ti por la persona que eres, y ahora eres la persona que más me gusta, todo lo que me gusta lo tienes tú, y todo lo que quiero lo tienes tú, porque me encantaste por dentro y por fuera, y siempre va a ser así, me encanta cada forma tuya de ser, eres una persona que sin importar que se maquille o no, se ve preciosa, que aunque esté en pijama le queda bonito, y con vestido, falda, uniforme, pantalón, blusa, camisa o lo que sea, le queda bonito, y ojalá pudiera darte mis ojos porque en serio no sabes lo hermosa que te ves.
+‎Un día le conté que me fui a la casa del Julián, y que también había ido la Danna y así, y ese día les conté todo de ti, y esos pendejitos se pusieron a molestar, y me agarraron para que la Danna pueda mandarle un mensaje diciéndole " me gustas", y lo borro para mi, y como nunca contestó yo ya había pensado que no me quería de esa forma, así que seguí hablando contigo normal, pensado que no, pero después me dijo que si seguía así, podía llegar a más contigo, y gracias a eso supe que algo si me quería, y me volvió el alma al cuerpo.
+‎Y según como se fueron dando cositas, tuiyo (y su hermana) salimos el 14 de febrero, pase por ustedes y nos fuimos caminando poquito hasta debajo del mercado Andalucía porque por ahí pasaba el bus que nos llevaba directito al Quicentro, pero como nunca llegó, mejor agarramos taxi y llegamos, nos fuimos caminando hasta encontrar un cajero porque me había dicho que su hermana debía de retirar plata y después me preocupe porque yo le dije y como vamos a dejar a su hermanita abandonada, y me dijo que se suponía que se iba a encontrar con unos amigos, y bajamos las escaleras y nos fuimos juntitos a la Carolina, nos fuimos hasta abajo el parque botánico y le pagué su entrada y la mía, y lo primero que vimos fueron los peces koi que había y patitos, nos fuimos caminando y seguíamos con la joda, yo estaba con un pantalón blanco tipo jean y usted me dijo que justo nos vamos de paseo y yo con pantalón blanco y me hizo bullying JAJJAKAJ, aunque igual me reía porque era parte de estar contigo.
+‎De hecho, me acuerdo Clarito que nos sabíamos querer poner los pies, osea hacernos caer y andar de chistositos, y como ya había agarrado poquita más confianza a veces la sabia abrazar y así, aunq a veces no se me dejaba querer calajo Elysita. De hecho, ese día me dio el anillo que llevo puesto, y no me lo pongo tanto, porque siempre me ha dado miedo que se dañe o le pase algo, porque es de presión, y como lo ve, claro que lo he usado, pero me preocupa igual, es un recuerdo tuyo muy bonito, y principalmente lo uso en días difíciles para mí, siento que me da una calidez tuya, como si me recordaras que no estoy tan solo.
+‎Hasta que en un rato me dijo cállame, y pensó que le iba a tapar la boca con la manota, pero yo besito, y no le voy a negar yo dije yanimodo la kague, peropero no me importó quise intentarlo de nuevo y no sabe lo bonito que sentí cuando si me lo aceptó, la verdad, me sentí muchísimo feliz, te veías muy, pero q muy bonita ese día.
+‎A los pocos días le dije te amo, y la verdad, no me arrepiento de hacerlo, porque le dije lo que sentía, siempre me contó decirlo, en persona, chat, llamada, etc., pero te lo dije de corazón, te amo, te ame en ese momento porque sentía que nunca me había enamorado así de alguien, quería cosernos porque no quería separarme de ti, desde la primera vez que nos quedamos dormidos en llamada me encantaba pensar en que te tendría así alado mío, aunque me bote de la cama, pasar desvelados contando que nos gustaba y hacernos preguntas porque quería conocerla más fue hermoso, simplemente conocerte fue muy lindo, y cualquier persona que tenga tu compañía, sabe que sin ti, los días son aburridos, se vuelven más pesados y se sienten vacíos, eres alguien que marca la diferencia con su persona.
+‎A veces se escuchaba como hablaba y le decía mandé y seguía durmiendo, o a veces parecía que se le cayó el celular y no se escuchaba nada, escuchar que estabas junto a mí, era la cosa más bonita.
+‎Así ronque y me diga q meta el pollo a la lavadora, así mismito me gustaste, me encantas de pies a cabeza.
+‎Cuando por fin entré a la U, no sabe cuánto quería que me toque en el bosque, sabía que iba a pegarme tremendas caminatas pero saber que estaría un poquito más cerca me levantaba el ánimo, pero comencé clases y no sabía cómo empezar, y como lo supo, estaba mal acostumbrado, no tenía amigos, no sabía socializar ni hablar con la gente, nunca tuve grupo de estudio ni nada de eso, solo sabía que necesitaba estudiar o hacer algo, pero no pude, el sentimiento de decepción me consumía, al llegar cansado no podía contener el sueño.
+‎El día en que me dijiste que deberíamos terminar porque entraba a una nueva etapa y no querías ser un impedimento o así, entiendo que era un momento complicado y hoy lo veo con más calma; me dolió porque quería cruzar esa etapa contigo, pero reconozco que no supe tomar bien ese cambio ni comunicarme a tiempo. Durante ese tiempo me costó abrirme y, cuando hubo malentendidos o reclamos que hoy sé que estuvieron de más, te pido perdón de corazón; gracias a ti igual aprendí a desahogarme y a mirar mis propios errores sin justificarte ni echarles toda la culpa a las circunstancias.
+‎Durante un buen tiempo yo tuve unas actitudes que a veces no me daba cuenta de lo que hacía y no me percataba de lo que te hacía pasar a ti también, quise mejorar, pero lo intentaba y se me venían algunas cosas encima, y cuando por fin lo hice, entendí que para ti ya era tarde.
+‎Cuando me pediste un tiempo sentí que se me desmoronó el mundo literal, me costó muchísimo aceptar tu decisión y no supe contenerme como debía, pero hoy respeto lo que elegiste y entiendo que ambos necesitábamos respirar.
+‎Por eso digo que lo que nos separó fue el tiempo y la forma en que nos tocó manejarlo, porque la situación no fue fácil para ninguno de los dos, pero quiero que sepas que, a pesar de todo, no me arrepiento de haber podido estar contigo, porque fue muy lindo. Elysita yo te amo tanto porque eres única, me enamore así de ti porque todo en ti combina hermosamente, desde tu cuerpo hermoso, la cara preciosa que tienes y la personalidad tan agradable que tienes, amo cada parte de ti, absolutamente todo, amo como sonríes y se te llenan los cachetitos, amo como hace muecas y se toma fotos, amo todas sus fotos, TODAS, amo como duermes, como comes, como eres quisquillosa y hay que tenerte como guaguita, amo tenerte como guagua consentida comiéndome todo lo que no te gusta, amo las alergias que tienes y lo necia que eres, amo como eres humana con los demás, no sé si lo hiciste a propósito y sin darte cuenta, pero me hiciste amar todo de ti, te amo con todo lo bueno que tienes y con todo lo malo que dices tener. A mis apenitas 18 años te digo con sinceridad que te quiero y te sigo guardando un cariño enorme.
+Espero algún día poder darte todo el amor que siempre te guardare, porque no es poco, porque contigo me siento cómodo, te ganaste la inocencia y cariño del niño que llevaba dentro, me quitaste muchas capas duras que tenía, ser así solo contigo me encanta, porque me siento feliz deveritas deveritas, contigo no soy arisco, y que tengas la posibilidad de tocarme cuando quieras y sin que yo me asuste de que me pase algo se me hace lindo, porque siempre he pasado en alerta de nadie me toque, pero contigo podría estar meses unido y todavía querer estar más juntos aun.
+Contigo he compartido parte de mi ser, dedicarte canciones en vivo de una de las bandas que me encantas desde hace muchos años, el nuevo álbum de otra de mis bandas favoritas, contarte con tanto entusiasmo que paso algo con el Rubius, son cosas que tu sabes que me encantan y sabes lo mucho que son para mí, y que en su tiempo me hayas tenido la paciencia y me hayas puesto atención a cositas asi para mí, significaron mucho para mí, poder ser asi contigo es otra razón por la que te amo tanto.
+‎Sabes por qué me negué a amigar contigo? Porque no puedo pasar todo el amor que tengo por ti, a que lo contenga una amistad, y sé que en algún momento me mataran las ganas de darte un beso o intentar algo, tu no me gustas, me encantas demasiado, y nunca podre sentir una simple amistad contigo, y dime tú, como me aguanto a verte con esa cara tan hermosa que tienes y permanecer sin poder hacer nada, imposibol, no poder.
+Elysita tienes la cara mas hermosa que he visto, todo te queda hermoso, sin maquillaje te ves preciosa, con su corrector y pestañas se ve hermosa y hasta solo con labial dan ganas de comerle la boca a mas no poder, ojala pudieras verte con mi ojos, porque para mi eres la persona mas bella que sin verla todos los días, me enamora siempre. Verte es hipnótico, me encantas de una forma que no comprenderías, hasta verte recién despierta es una sensación hermosa, y con la misma carita con la que duerme, espero verte en un futuro igual, empiernados a mas no poder y dormidos peor que oso hibernando, no sentir nada, solo tu respiración al lado de mí, eso si es una meta que cumplir.
+Elysita con esto quiero que entiendas por qué fuiste tú, porque eres tú, y porque quiero que sepas cómo te veo y cómo me marcaste. Lo que siento por ti no es por loquito nomás, esto lo forjaste tú desde el comienzo, y aunque hoy las cosas estén así, voy a respetar tu espacio y tus tiempos. Y como dijiste, si algún día la vida nos vuelve a juntar y decides hablarme, aquí estaré con el mismo cariño sincero, pase lo que pase, mi recuerdo contigo siempre va a ser uno de los lugares más lindos que tendré. Te esperare lo que sea necesario; tengo promesas por cumplirte y no pienso fallarte, Elysita aún tenemos que ver muchísimas películas de Barbie, ver sus musicales y terminarnos nuestro combo familiar de KFC, estas son cosas que quiero contigo, y solo contigo me nacerán, y el día en que me respondas el correo, mensaje, carta por paloma, mensaje por roblox, mensaje por lol, transferencia de 1 centavo, nota de Ig, instantea, tiktok, mensaje de Facebook, publicación de Marketplace, saldremos a comer nuestro encebollado y ceviche juntitos, espero y algún dia poder volver a decirte como siempre “miamor” y “tiamo” con el mismo amor que siempre te tengo, porque eso se quedo contigo, y por mucho cosas tuyas también se me han quedado, no solo regalos y asi, sino actitudes y palabras, que desde hace un buen tiempo se me han quedado. Por si algún dia terminas de leerlo todo, hasta en mi corazón hay una E grabada en el eco, ya ves que hasta en mi corazón de pollo te quedaste?.
+Esperare para ver mi corazón y mis ojos en las mismas pequeñas manos buenas en las que los deje, y como le dije, el hilo rojo que tenemos, tuvo pequeños enredos en ciertos tiempos, pero pudimos arreglarlos en su momento, ahora se hará un nudo que tardará lo que tenga que tardar en desenredarse, pero siempre seguirá unido.
+
+Espérame un tiempito, y entenderás porque también mi corazón.
+Te amo Elysita <3
+
+ATT: Jeandrik Damian Ramos Gordillo`;
+
+    document.getElementById("article").textContent = fixedText;
+  </script>
+</body>
+</html>

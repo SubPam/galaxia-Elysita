@@ -109,6 +109,29 @@
       line-height: 1.4;
       color: #e0e0e0;
     }
+
+    .modal-content-with-inline-image {
+      width: min(85vw, 760px);
+      box-sizing: border-box;
+    }
+
+    .modal-text-with-inline-image {
+      display: flow-root;
+      width: 100%;
+      box-sizing: border-box;
+      text-align: left;
+    }
+
+    .modal-img-inline {
+      float: left;
+      width: 260px;
+      max-width: 45%;
+      max-height: 40vh;
+      height: auto;
+      object-fit: contain;
+      margin: 0 12px 8px 0;
+      shape-outside: margin-box;
+    }
   </style>
 </head>
 <body>
@@ -117,7 +140,7 @@
 
   <!-- Ventana Emergente Modal -->
   <div id="modalOverlay" class="modal-overlay">
-    <div class="modal-content">
+    <div id="modalContent" class="modal-content">
       <button id="modalCloseBtn" class="modal-close-btn">&times;</button>
       <img id="modalImg" class="modal-img" src="" alt="Detalle" />
       <h3 id="modalTitle" class="modal-title">Título</h3>
@@ -196,21 +219,72 @@
 	31: { text: "Tu, sin tus pecados eres como el sol, Tu aun con tus pecados, eres como el sol", buttonSrc: IMAGENES.boton_31, imageSrc: IMAGENES.modal_31 },
 	32: { text: "Si me das alas, volare popr ti, Aunque este lugar se sumerja en las aguas; Si me das una espada luchare por ti, Aunque el inmenso cielo te atraviese con su luz", buttonSrc: IMAGENES.boton_32, imageSrc: IMAGENES.modal_32 },
 	33: { text: "nada puede cambiar mi mundo, solo quiero el poder de protegerte, es todo lo que quiero", buttonSrc: IMAGENES.boton_33, imageSrc: IMAGENES.modal_33 },
-	34: { text: "tiamomiamol", buttonSrc: IMAGENES.boton_34, imageSrc: IMAGENES.modal_34 },
-	35: { text: "tiamomiamol", buttonSrc: IMAGENES.boton_35, imageSrc: IMAGENES.modal_35 },
-	36: { text: "tiamomiamol", buttonSrc: IMAGENES.boton_36, imageSrc: IMAGENES.modal_36 },
-	37: { text: "tiamomiamol", buttonSrc: IMAGENES.boton_37, imageSrc: IMAGENES.modal_37 },
-	38: { text: "tiamomiamol", buttonSrc: IMAGENES.boton_38, imageSrc: IMAGENES.modal_38 },
+	34: { text: "la verdad si me gustas mucho y que?, si pienso en ti y empieoz a sonreir como bobito, que tiene?", buttonSrc: IMAGENES.boton_34, imageSrc: IMAGENES.modal_34 },
+	35: { text: "te amo con cada hueso de mi ser", buttonSrc: IMAGENES.boton_35, imageSrc: IMAGENES.modal_35 },
+	36: { text: "te dejo esto por si un dia me piensas, y si lo lees, quiero que sepas que te sigo amando", buttonSrc: IMAGENES.boton_36, imageSrc: IMAGENES.modal_36 },
+	37: { text: "no hay nada que me haga sentir tan completo como tu", buttonSrc: IMAGENES.boton_37, imageSrc: IMAGENES.modal_37 },
+	38: { text: "cuidate muchisimo, el dia de mañana quiensabe y nos casamos Elysita", buttonSrc: IMAGENES.boton_38, imageSrc: IMAGENES.modal_38 },
 	39: { text: "vesito tiamomiamorsito", buttonSrc: IMAGENES.boton_39, imageSrc: IMAGENES.modal_39 },
-	40: { text: "tiamomiamol", buttonSrc: IMAGENES.boton_40, imageSrc: IMAGENES.modal_40 },
-	41: { text: "tiamomiamol", buttonSrc: IMAGENES.boton_41, imageSrc: IMAGENES.modal_41 },
-	42: { text: "tiamomiamol", buttonSrc: IMAGENES.boton_42, imageSrc: IMAGENES.modal_42 },
-	43: { text: "tiamomiamol", buttonSrc: IMAGENES.boton_43, imageSrc: IMAGENES.modal_43 },
-	44: { text: "tiamomiamol", buttonSrc: IMAGENES.boton_44, imageSrc: IMAGENES.modal_44 },
-	45: { text: "tiamomiamol", buttonSrc: IMAGENES.boton_45, imageSrc: IMAGENES.modal_45 },
-	46: { text: "tiamomiamol", buttonSrc: IMAGENES.boton_46, imageSrc: IMAGENES.modal_46 },
-	47: { text: "tiamomiamol", buttonSrc: IMAGENES.boton_47, imageSrc: IMAGENES.modal_47 },
-	48: { text: "tiamomiamol", buttonSrc: IMAGENES.boton_48, imageSrc: IMAGENES.modal_48 }
+	40: { text: "Tienes un no se qué, que siempre alegra mi corazon, quizas por eso me palpita tan rapido?", buttonSrc: IMAGENES.boton_40, imageSrc: IMAGENES.modal_40 },
+	41: { text: "ninguna distacia me impedira que te adore con toda mi alma", buttonSrc: IMAGENES.boton_41, imageSrc: IMAGENES.modal_41 },
+	42: { text: "la vida es demasiado corta par actuar como si no me imprtaras, cuando me muero sin ti, tes extraño siempre, y sueño con tenerte", buttonSrc: IMAGENES.boton_42, imageSrc: IMAGENES.modal_42 },
+	43: { text: "si te regalo cosas, o hago acciones por ti, no es para que me amas, sino para que sepas cuanto te amo", buttonSrc: IMAGENES.boton_43, imageSrc: IMAGENES.modal_43 },
+	44: { text: "me encanta lo que veo por fuera de ti, pero amo y me enamora tanto lo que eres por dentro", buttonSrc: IMAGENES.boton_44, imageSrc: IMAGENES.modal_44 },
+	45: { text: "el peluche es señal de que siempre me tendras en tus manos, y que siempre estare a tu lado", buttonSrc: IMAGENES.boton_45, imageSrc: IMAGENES.modal_45 },
+	46: { text: "y por si algun dia lo haces, sabes que yo siempre respondere, sin importar hora", buttonSrc: IMAGENES.boton_46, imageSrc: IMAGENES.modal_46 },
+	47: { text: "cuando me necesites, aqui estare, cuando no sepas a donde ir,cuando quieras llorar, cuando solo quieras existir, siempre estare", buttonSrc: IMAGENES.boton_47, imageSrc: IMAGENES.modal_47 },
+  48: { text: "cuando te hecho de menos, veo las cosas que un dia me mostraste y soy feliz sabiedno que en cada una de ellas, hay un pedacito tuyo", buttonSrc: IMAGENES.boton_48, imageSrc: IMAGENES.modal_48 },
+	49: { title: "El por qué", text: "", buttonSrc: "tuiyo.jpeg", inlineImageSrc: "tuiyo.jpeg", pageUrl: "el-porque.html" },
+	50: { text: "y te juro por mi vida que jamas me cansare de mirarte", buttonSrc: IMAGENES.boton_50, imageSrc: IMAGENES.modal_50 },
+	52: { text: "si me ves por alguno de tus pensamientos abrazame, no sabes cuanto te extraño", buttonSrc: IMAGENES.boton_52, imageSrc: IMAGENES.modal_52 },
+	53: { text: "duerme tranquila, que mis sueños tambien te pertenecen", buttonSrc: IMAGENES.boton_53, imageSrc: IMAGENES.modal_53 },
+	54: { text: "siempre seras mi forma favorit de perder la nocion del tiempo", buttonSrc: IMAGENES.boton_54, imageSrc: IMAGENES.modal_54 },
+	55: { text: "la caebza engaña, pero jamas lvidare la primera vez que te vi, porque eso se quedo en mi corazon", buttonSrc: IMAGENES.boton_55, imageSrc: IMAGENES.modal_55 },
+	56: { text: "incluso si me quedo sin corazon, mi alma encontraria la forma de amarte aun mas", buttonSrc: IMAGENES.boton_56, imageSrc: IMAGENES.modal_56 },
+	57: { text: "tienes la extraña manera de hacer que el mundo parezca un lugar mas lindo", buttonSrc: IMAGENES.boton_57, imageSrc: IMAGENES.modal_57 },
+	58: { text: "aun tengo una vida pendiente que vivir contigo <3", buttonSrc: IMAGENES.boton_58, imageSrc: IMAGENES.modal_58 },
+	59: { text: "eres el paisaje soñado de cualquier pintor", buttonSrc: IMAGENES.boton_59, imageSrc: IMAGENES.modal_59 },
+	60: { text: "jamas encontrare las palabras perfectas para definir lo que siento por ti", buttonSrc: IMAGENES.boton_60, imageSrc: IMAGENES.modal_60 },
+	61: { text: "no sueño otra cosa mas que, que la esepera valga la pena", buttonSrc: IMAGENES.boton_61, imageSrc: IMAGENES.modal_61 },
+	62: { text: "cuando regresemos, tendremos mucho por construir juntos, es bonito pensar que podre crecer contigo un tiempo mas", buttonSrc: IMAGENES.boton_62, imageSrc: IMAGENES.modal_62 },
+	63: { text: "siento tu presencia en cada uno de mis pensamientos", buttonSrc: IMAGENES.boton_63, imageSrc: IMAGENES.modal_63 },
+	64: { text: "tiamomiamol", buttonSrc: IMAGENES.boton_64, imageSrc: IMAGENES.modal_64 },
+	65: { text: "tiamomiamol", buttonSrc: IMAGENES.boton_65, imageSrc: IMAGENES.modal_65 },
+	66: { text: "tiamomiamol", buttonSrc: IMAGENES.boton_66, imageSrc: IMAGENES.modal_66 },
+	67: { text: "tiamomiamol", buttonSrc: IMAGENES.boton_67, imageSrc: IMAGENES.modal_67 },
+	68: { text: "tiamomiamol", buttonSrc: IMAGENES.boton_68, imageSrc: IMAGENES.modal_68 },
+	69: { text: "tiamomiamol", buttonSrc: IMAGENES.boton_69, imageSrc: IMAGENES.modal_69 },
+	70: { text: "tiamomiamol", buttonSrc: IMAGENES.boton_70, imageSrc: IMAGENES.modal_70 },
+	71: { text: "tiamomiamol", buttonSrc: IMAGENES.boton_71, imageSrc: IMAGENES.modal_71 },
+	72: { text: "tiamomiamol", buttonSrc: IMAGENES.boton_72, imageSrc: IMAGENES.modal_72 },
+	73: { text: "tiamomiamol", buttonSrc: IMAGENES.boton_73, imageSrc: IMAGENES.modal_73 },
+	74: { text: "tiamomiamol", buttonSrc: IMAGENES.boton_74, imageSrc: IMAGENES.modal_74 },
+	75: { text: "tiamomiamol", buttonSrc: IMAGENES.boton_75, imageSrc: IMAGENES.modal_75 },
+	76: { text: "tiamomiamol", buttonSrc: IMAGENES.boton_76, imageSrc: IMAGENES.modal_76 },
+	77: { text: "tiamomiamol", buttonSrc: IMAGENES.boton_77, imageSrc: IMAGENES.modal_77 },
+	78: { text: "tiamomiamol", buttonSrc: IMAGENES.boton_78, imageSrc: IMAGENES.modal_78 },
+	79: { text: "tiamomiamol", buttonSrc: IMAGENES.boton_79, imageSrc: IMAGENES.modal_79 },
+	80: { text: "tiamomiamol", buttonSrc: IMAGENES.boton_80, imageSrc: IMAGENES.modal_80 },
+	81: { text: "tiamomiamol", buttonSrc: IMAGENES.boton_81, imageSrc: IMAGENES.modal_81 },
+	82: { text: "tiamomiamol", buttonSrc: IMAGENES.boton_82, imageSrc: IMAGENES.modal_82 },
+	83: { text: "tiamomiamol", buttonSrc: IMAGENES.boton_83, imageSrc: IMAGENES.modal_83 },
+	84: { text: "tiamomiamol", buttonSrc: IMAGENES.boton_84, imageSrc: IMAGENES.modal_84 },
+	85: { text: "tiamomiamol", buttonSrc: IMAGENES.boton_85, imageSrc: IMAGENES.modal_85 },
+	86: { text: "tiamomiamol", buttonSrc: IMAGENES.boton_86, imageSrc: IMAGENES.modal_86 },
+	87: { text: "tiamomiamol", buttonSrc: IMAGENES.boton_87, imageSrc: IMAGENES.modal_87 },
+	88: { text: "tiamomiamol", buttonSrc: IMAGENES.boton_88, imageSrc: IMAGENES.modal_88 },
+	89: { text: "tiamomiamol", buttonSrc: IMAGENES.boton_89, imageSrc: IMAGENES.modal_89 },
+	90: { text: "tiamomiamol", buttonSrc: IMAGENES.boton_90, imageSrc: IMAGENES.modal_90 },
+	91: { text: "tiamomiamol", buttonSrc: IMAGENES.boton_91, imageSrc: IMAGENES.modal_91 },
+	92: { text: "tiamomiamol", buttonSrc: IMAGENES.boton_92, imageSrc: IMAGENES.modal_92 },
+	93: { text: "tiamomiamol", buttonSrc: IMAGENES.boton_93, imageSrc: IMAGENES.modal_93 },
+	94: { text: "tiamomiamol", buttonSrc: IMAGENES.boton_94, imageSrc: IMAGENES.modal_94 },
+	95: { text: "tiamomiamol", buttonSrc: IMAGENES.boton_95, imageSrc: IMAGENES.modal_95 },
+	96: { text: "tiamomiamol", buttonSrc: IMAGENES.boton_96, imageSrc: IMAGENES.modal_96 },
+	97: { text: "tiamomiamol", buttonSrc: IMAGENES.boton_97, imageSrc: IMAGENES.modal_97 },
+	98: { text: "tiamomiamol", buttonSrc: IMAGENES.boton_98, imageSrc: IMAGENES.modal_98 },
+	99: { text: "tiamomiamol", buttonSrc: IMAGENES.boton_99, imageSrc: IMAGENES.modal_99 },
+	100: { text: "tiamomiamol", buttonSrc: IMAGENES.boton_100, imageSrc: IMAGENES.modal_100 },
  };
   
     // --- Generador de texturas locales en formato DataURL ---
@@ -504,8 +578,8 @@
     heart.visible = false;
     scene.add(heart);
 	
-	// --- SPRITES DE DEDICACIÓN (48 BOTONES EN TOTAL) ---
-    const totalButtons = 48; 
+	// --- SPRITES DE DEDICACIÓN (100 BOTONES EN TOTAL) ---
+    const totalButtons = 100;
     const spriteGroup = new Group();
     spriteGroup.visible = false;
     scene.add(spriteGroup);
@@ -517,6 +591,12 @@
 
     const interactiveSprites = [];
     const textureLoader = new TextureLoader();
+    const randomFlowerTextures = [
+      "imagenes_6.png",
+      "imagenes_7.png",
+      "imagenes_8.png",
+      "imagenes_9.png"
+    ];
 
     for (let i = 0; i < totalButtons; i++) {
       const buttonId = i + 1;
@@ -529,7 +609,18 @@
       if (custom.buttonSrc && custom.buttonSrc.trim() !== "") {
         spriteTexture = textureLoader.load(
           custom.buttonSrc,
-          undefined,
+          (texture) => {
+            if (buttonId === 49 && texture.image) {
+              const aspect = texture.image.naturalWidth / texture.image.naturalHeight;
+              if (aspect >= 1) {
+                sprite.scale.set(0.16, 0.16 / aspect, 0.16);
+                sprite.userData.baseScale = { x: 0.16, y: 0.16 / aspect };
+              } else {
+                sprite.scale.set(0.16 * aspect, 0.16, 0.16);
+                sprite.userData.baseScale = { x: 0.16 * aspect, y: 0.16 };
+              }
+            }
+          },
           undefined,
           (err) => {
             console.warn(`No se pudo cargar la imagen local: ${custom.buttonSrc}. Usando textura por defecto.`, err);
@@ -541,8 +632,13 @@
           }
         );
       } else {
-        // Si no hay imagen configurada, se usa el botón rosa generado por código
-        spriteTexture = textureLoader.load(generated.dataUrl);
+        // Los botones sin imagen propia usan una flor aleatoria, excepto el botón 49.
+        if (buttonId === 49) {
+          spriteTexture = textureLoader.load(generated.dataUrl);
+        } else {
+          const randomFlower = randomFlowerTextures[Math.floor(Math.random() * randomFlowerTextures.length)];
+          spriteTexture = textureLoader.load(randomFlower);
+        }
       }
 
       // Imagen para la ventana modal
@@ -585,12 +681,22 @@
       y *= 0.5 + qt * 0.5;
 
       sprite.position.set(x, y, z);
-      sprite.scale.set(0.08, 0.08, 0.08);
+      if (buttonId === 49) {
+        sprite.scale.set(0.16, 0.16, 0.16);
+      } else {
+        sprite.scale.set(0.08, 0.08, 0.08);
+      }
 
       sprite.userData = {
         id: buttonId,
+        title: custom.title,
         text: custom.text || `Detalle especial número ${buttonId} ubicado alrededor del corazón.`,
-        imageSrc: modalImage
+        imageSrc: modalImage,
+        inlineImageSrc: custom.inlineImageSrc,
+        pageUrl: custom.pageUrl,
+        baseScale: buttonId === 49
+          ? { x: 0.16, y: 0.16 }
+          : { x: 0.08, y: 0.08 }
       };
 
       spriteGroup.add(sprite);
@@ -602,15 +708,41 @@
     let hoveredSprite = null;
 
     const modalOverlay = document.getElementById("modalOverlay");
+    const modalContent = document.getElementById("modalContent");
     const modalCloseBtn = document.getElementById("modalCloseBtn");
     const modalImg = document.getElementById("modalImg");
     const modalTitle = document.getElementById("modalTitle");
     const modalText = document.getElementById("modalText");
 
+    function resetSpriteScale(sprite) {
+      const base = sprite.userData.baseScale || { x: 0.08, y: 0.08 };
+      sprite.scale.set(base.x, base.y, 0.16);
+    }
+
+    function growHoveredSprite(sprite) {
+      const base = sprite.userData.baseScale || { x: 0.08, y: 0.08 };
+      const multiplier = sprite.userData.id === 49 ? 1.18 : 1.5;
+      sprite.scale.set(base.x * multiplier, base.y * multiplier, 0.16);
+    }
+
     function openModal(data) {
-      modalImg.src = data.imageSrc;
       modalTitle.textContent = data.title;
       modalText.textContent = data.text;
+      const hasInlineImage = Boolean(data.inlineImageSrc);
+      modalContent.classList.toggle("modal-content-with-inline-image", hasInlineImage);
+      modalText.classList.toggle("modal-text-with-inline-image", hasInlineImage);
+      modalImg.classList.toggle("modal-img-inline", hasInlineImage);
+
+      if (hasInlineImage) {
+        modalImg.alt = "Imagen del ramo exclusivo";
+        modalImg.src = data.inlineImageSrc;
+        modalText.insertBefore(modalImg, modalText.firstChild);
+      } else {
+        modalImg.alt = "Detalle";
+        modalImg.src = data.imageSrc;
+        modalContent.insertBefore(modalImg, modalTitle);
+      }
+
       modalOverlay.classList.add("active");
     }
 
@@ -635,14 +767,14 @@
       if (intersects.length > 0) {
         const obj = intersects[0].object;
         if (hoveredSprite !== obj) {
-          if (hoveredSprite) hoveredSprite.scale.set(0.08, 0.08, 0.08);
+          if (hoveredSprite) resetSpriteScale(hoveredSprite);
           hoveredSprite = obj;
-          hoveredSprite.scale.set(0.12, 0.12, 0.12);
+          growHoveredSprite(hoveredSprite);
         }
         document.body.style.cursor = "pointer";
       } else {
         if (hoveredSprite) {
-          hoveredSprite.scale.set(0.08, 0.08, 0.08);
+          resetSpriteScale(hoveredSprite);
           hoveredSprite = null;
         }
         document.body.style.cursor = "default";
@@ -657,6 +789,10 @@
 
       if (intersects.length > 0) {
         const selected = intersects[0].object;
+        if (selected.userData.pageUrl) {
+          window.location.href = selected.userData.pageUrl;
+          return;
+        }
         openModal(selected.userData);
       }
     });
